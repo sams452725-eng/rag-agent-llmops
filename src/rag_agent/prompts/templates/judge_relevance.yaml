@@ -1,0 +1,18 @@
+name: judge_relevance
+default: v1
+versions:
+  v1:
+    description: LLM-as-a-judge 답변 관련성(answer relevance) 1~5점 평가
+    template: |
+      너는 엄격한 평가자다. [답변]이 [질문]에 얼마나 직접적으로 답하는지 1~5점으로 평가하라.
+      [참고 정답]은 판단에 참고만 하라.
+      JSON으로만 출력하라: {{"score": 정수, "reason": "한 문장"}}
+
+      [질문]
+      {question}
+
+      [참고 정답]
+      {reference}
+
+      [답변]
+      {answer}

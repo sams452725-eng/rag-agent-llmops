@@ -1,0 +1,11 @@
+# light-weight deps for CI unit tests (no torch / faiss / model downloads)
+pydantic>=2.7
+pydantic-settings>=2.3
+pyyaml>=6.0
+numpy>=1.26
+langchain-core>=0.3
+langchain-text-splitters>=0.3
+langgraph>=0.2
+prometheus-client>=0.20
+pytest>=8.0
+ruff>=0.5

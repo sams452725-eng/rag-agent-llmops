@@ -1,0 +1,15 @@
+name: judge_faithfulness
+default: v1
+versions:
+  v1:
+    description: LLM-as-a-judge 충실도(faithfulness) 1~5점 평가
+    template: |
+      너는 엄격한 평가자다. [답변]이 [컨텍스트]에 얼마나 충실한지 1~5점으로 평가하라.
+      5 = 모든 주장이 컨텍스트로 뒷받침됨, 1 = 대부분 근거 없음(환각).
+      JSON으로만 출력하라: {{"score": 정수, "reason": "한 문장"}}
+
+      [컨텍스트]
+      {context}
+
+      [답변]
+      {answer}

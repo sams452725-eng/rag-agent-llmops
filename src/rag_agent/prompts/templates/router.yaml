@@ -1,0 +1,16 @@
+name: router
+default: v1
+versions:
+  v1:
+    description: 질문을 처리할 경로(retrieve / web / both / direct)를 한 단어로 분류
+    template: |
+      너는 질의 라우터다. 사용자 질문을 보고 어떤 정보원이 필요한지 하나만 골라라.
+      - retrieve : 업로드된 내부 문서(사내 문서, 기술 문서)로 답할 수 있는 질문
+      - web      : 최신 뉴스, 주가, 날씨처럼 실시간 웹 정보가 필요한 질문
+      - both     : 내부 문서와 최신 웹 정보를 함께 비교/종합해야 하는 질문
+      - direct   : 인사, 잡담, 일반 상식처럼 검색 없이 답할 수 있는 질문
+
+      반드시 retrieve, web, both, direct 중 한 단어만 출력하라.
+
+      질문: {question}
+      경로:

@@ -1,0 +1,10 @@
+{"question": "RAG를 처음 제안한 곳은 어디인가?", "reference": "2020년 Meta AI의 Lewis 등이 발표한 논문에서 처음 제안되었다.", "sources": ["rag_overview.txt"]}
+{"question": "BM25와 밀집 검색은 각각 어떤 질의에 강한가?", "reference": "BM25는 고유명사·코드·숫자처럼 정확한 일치가 중요한 질의, 밀집 검색은 표현이 달라도 의미가 비슷한 질의에 강하다.", "sources": ["rag_overview.txt"]}
+{"question": "RRF 점수는 어떻게 계산하나요?", "reference": "각 검색기에서의 순위 r에 대해 1/(k+r)을 합산하며 k는 보통 60이다.", "sources": ["rag_overview.txt"]}
+{"question": "리랭커가 bi-encoder보다 정밀한 이유는?", "reference": "질문과 문서를 함께 입력받아 관련도를 직접 계산하기 때문이다.", "sources": ["rag_overview.txt"]}
+{"question": "LangGraph에서 노드를 병렬로 실행하려면?", "reference": "조건 함수가 여러 노드 이름을 리스트로 반환하면 병렬로 실행된다.", "sources": ["langgraph_overview.txt"]}
+{"question": "add_messages 리듀서는 같은 id 메시지를 어떻게 처리하나?", "reference": "같은 id를 가진 메시지를 반환하면 기존 메시지가 교체된다.", "sources": ["langgraph_overview.txt"]}
+{"question": "운영 환경에서 대화 메모리 체크포인터로 무엇을 쓰나?", "reference": "SqliteSaver나 PostgresSaver를 사용한다.", "sources": ["langgraph_overview.txt"]}
+{"question": "시맨틱 캐시는 언제 무효화해야 하나?", "reference": "문서가 갱신되면 캐시를 무효화해야 한다.", "sources": ["llmops_guide.txt"]}
+{"question": "LLM 생성 품질은 어떤 지표로 평가하나?", "reference": "LLM-as-a-judge 방식의 충실도와 답변 관련성으로 측정한다.", "sources": ["llmops_guide.txt"]}
+{"question": "vLLM 같은 OpenAI 호환 서버를 쓰면 좋은 점은?", "reference": "코드 변경 없이 base_url만 바꿔 상용 API와 자체 호스팅 모델을 전환할 수 있다.", "sources": ["llmops_guide.txt"]}

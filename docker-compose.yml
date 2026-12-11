@@ -1,0 +1,44 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - index-data:/app/_db
+      - hf-models:/models
+      - ./data:/app/data
+
+  ui:
+    build: .
+    command: ["python", "-m", "rag_agent.ui.gradio_app"]
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "7860:7860"
+    depends_on:
+      - api
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  index-data:
+  hf-models:

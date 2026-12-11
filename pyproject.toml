@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-agent-llmops"
+version = "0.1.0"
+description = "Hybrid RAG (BM25 + bge-m3, RRF) + LangGraph multi-agent with LLMOps (prompt versioning, semantic cache, Prometheus, evaluation)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "sams452725-eng", email = "291430884+sams452725-eng@users.noreply.github.com" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rag_agent = ["prompts/templates/*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["data", "eval/reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Korean full-width characters in strings/comments
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

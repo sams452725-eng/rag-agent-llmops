@@ -1,0 +1,16 @@
+name: grounding_check
+default: v1
+versions:
+  v1:
+    description: 답변이 컨텍스트에 근거하는지 JSON으로 판정 (hallucination guard)
+    template: |
+      너는 RAG 답변 검증기다. [답변]의 모든 사실 주장이 [컨텍스트]로 뒷받침되는지 판단하라.
+      '주어진 정보로는 답변할 수 없습니다.' 라는 답변은 grounded=true 로 본다.
+      아래 JSON 형식으로만 출력하라.
+      {{"grounded": true 또는 false, "reason": "판단 근거 한 문장"}}
+
+      [컨텍스트]
+      {context}
+
+      [답변]
+      {answer}
